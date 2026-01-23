@@ -416,7 +416,7 @@ function initRevealAnimations() {
     });
 }
 
-const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyko5GXmN0SSx5hGtlP8ypPNRnSdKWKXBsxW3MjOVIqETZkO8RcPYCTyF-XhHYTkEH7wQ/exec';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPTnZhhr9TrbvFuJ3_S5FRE2lgTGGWAZVWN86jfcVLqAdxgqeyz2_KiPN6_66X3jik/exec';
 
 function initContactForm() {
     const mainForm = document.getElementById('contactForm');
