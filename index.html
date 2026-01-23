@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="WorkPulse - провідне рекрутингове агентство. Знаходимо найкращих фахівців для вашого бізнесу.">
+    <title>WorkPulse | Рекрутингове Агентство</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Druk Wide Alternative - using a similar bold wide font -->
+    <style>
+        @font-face {
+            font-family: 'Druk Wide';
+            src: url('fonts/DrukWideCyr-Bold.woff2') format('woff2'),
+                url('fonts/DrukWideCyr-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/logo.jpg" type="image/jpeg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <img src="img/logo.jpg" alt="WorkPulse Logo">
+                    <span class="logo-text">WORKPULSE</span>
+                </a>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="#about" data-i18n="nav.about">Про нас</a>
+                    <a href="#services" data-i18n="nav.services">Послуги</a>
+                    <a href="#industries" data-i18n="nav.industries">Галузі</a>
+                    <a href="#why-us" data-i18n="nav.whyUs">Чому ми</a>
+                </div>
+
+                <div class="header-actions">
+                    <div class="lang-switcher">
+                        <div class="lang-slider"></div>
+                        <button class="lang-btn active" data-lang="uk">UA</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <button class="btn btn-primary btn-sm header-cta" id="openContactModal"
+                        data-i18n="nav.cta">Зв'язатися</button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="container hero-container">
+            <!-- Left Content: Text & CTA -->
+            <div class="hero-content">
+                <div class="hero-badge"><i class="ri-rocket-2-fill"></i> <span data-i18n="hero.badge">Провідне
+                        рекрутингове агентство</span></div>
+                <h1 class="hero-title">
+                    <span data-i18n="hero.titleLine1">ЗНАХОДИМО</span>
+                    <span class="hero-title-accent" data-i18n="hero.titleLine2">ТАЛАНТИ</span>
+                    <span data-i18n="hero.titleLine3">ДЛЯ ВАШОГО БІЗНЕСУ</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="hero.description">
+                    Ми допомагаємо компаніям знаходити найкращих фахівців, а
+                    кандидатам — роботу мрії. Понад 5 років досвіду у сфері
+                    рекрутингу.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#services" class="btn btn-text" data-i18n="hero.ctaSecondary">Наші послуги →</a>
+                </div>
+
+                <!-- Dice Hint (Mobile/Desktop context) -->
+                <!-- Dice Hint removed -->
+            </div>
+
+            <!-- Right Content: Interactive Hero Canvas -->
+            <div class="hero-visual">
+                <canvas id="heroCanvas"></canvas>
+            </div>
+        </div>
+        <div class="hero-stats container">
+            <div class="stat-item">
+                <div class="stat-value-wrapper">
+                    <span class="stat-number">500</span>
+                    <span class="stat-plus">+</span>
+                </div>
+                <span class="stat-label" data-i18n="hero.stat1">Закритих вакансій</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value-wrapper">
+                    <span class="stat-number">5</span>
+                    <span class="stat-plus">+</span>
+                </div>
+                <span class="stat-label" data-i18n="hero.stat2">Років досвіду</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value-wrapper">
+                    <span class="stat-number">150</span>
+                    <span class="stat-plus">+</span>
+                </div>
+                <span class="stat-label" data-i18n="hero.stat3">Задоволених клієнтів</span>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="about.badge">Про нас</span>
+                <h2 class="section-title" data-i18n="about.title">ХТО МИ ТАКІ</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-lead montserrat" data-i18n="about.lead">
+                        WorkPulse — це команда професіоналів у сфері рекрутингу, яка поєднує
+                        глибоке розуміння ринку праці з індивідуальним підходом до кожного клієнта.
+                    </p>
+                    <p class="montserrat" data-i18n="about.text1">
+                        Ми спеціалізуємося на пошуку та підборі кваліфікованих фахівців для компаній
+                        різних галузей та масштабів. Наша місія — створювати ідеальні match між
+                        роботодавцями та кандидатами.
+                    </p>
+                    <p class="montserrat" data-i18n="about.text2">
+                        За роки роботи ми побудували потужну мережу контактів та розробили
+                        ефективні методології підбору персоналу, які гарантують результат.
+                    </p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-crosshair-2-fill"></i></div>
+                        <h3 data-i18n="about.feature1Title">Точний підбір</h3>
+                        <p data-i18n="about.feature1Text">Аналізуємо потреби компанії та знаходимо ідеальних кандидатів
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-flashlight-fill"></i></div>
+                        <h3 data-i18n="about.feature2Title">Швидкість</h3>
+                        <p data-i18n="about.feature2Text">Скорочуємо час закриття вакансії до 2-3 тижнів</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-shield-check-fill"></i></div>
+                        <h3 data-i18n="about.feature3Title">Гарантія</h3>
+                        <p data-i18n="about.feature3Text">Безкоштовна заміна кандидата протягом 3 місяців</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-briefcase-4-fill"></i></div>
+                        <h3 data-i18n="about.feature4Title">Експертиза</h3>
+                        <p data-i18n="about.feature4Text">Глибоке знання ринку праці та трендів</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="services.badge">Послуги</span>
+                <h2 class="section-title" data-i18n="services.title">ЩО МИ ПРОПОНУЄМО</h2>
+                <p class="section-subtitle" data-i18n="services.subtitle">
+                    Комплексні рішення для вашого бізнесу
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2" />
+                            <path d="M8 44c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor"
+                                stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="services.service1Title">Пошук та підбір персоналу</h3>
+                    <p data-i18n="services.service1Text">
+                        Повний цикл рекрутингу від створення профілю вакансії до виходу
+                        кандидата на роботу. Працюємо з позиціями від junior до C-level.
+                    </p>
+                    <ul class="service-features">
+                        <li data-i18n="services.service1Feature1">Аналіз вакансії</li>
+                        <li data-i18n="services.service1Feature2">Пошук кандидатів</li>
+                        <li data-i18n="services.service1Feature3">Проведення інтерв'ю</li>
+                        <li data-i18n="services.service1Feature4">Супровід найму</li>
+                    </ul>
+                </div>
+
+                <div class="service-card featured">
+                    <div class="service-badge" data-i18n="services.popular">Популярне</div>
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="6" y="10" width="36" height="28" rx="2" stroke="currentColor" stroke-width="2" />
+                            <path d="M6 18h36M18 10v8M30 10v8" stroke="currentColor" stroke-width="2" />
+                            <circle cx="24" cy="28" r="6" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="services.service2Title">Executive Search</h3>
+                    <p data-i18n="services.service2Text">
+                        Пошук топ-менеджерів та керівників вищого рівня. Конфіденційно,
+                        професійно, з гарантією результату.
+                    </p>
+                    <ul class="service-features">
+                        <li data-i18n="services.service2Feature1">Head Hunting</li>
+                        <li data-i18n="services.service2Feature2">Оцінка компетенцій</li>
+                        <li data-i18n="services.service2Feature3">Перевірка рекомендацій</li>
+                        <li data-i18n="services.service2Feature4">Онбординг підтримка</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="currentColor" stroke-width="2" />
+                            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2" />
+                            <circle cx="24" cy="24" r="4" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="services.service3Title">Масовий підбір</h3>
+                    <p data-i18n="services.service3Text">
+                        Підбір великої кількості співробітників у стислі терміни.
+                        Ідеально для нових проектів та розширення бізнесу.
+                    </p>
+                    <ul class="service-features">
+                        <li data-i18n="services.service3Feature1">Від 10+ позицій</li>
+                        <li data-i18n="services.service3Feature2">Швидкий старт</li>
+                        <li data-i18n="services.service3Feature3">Оптимізовані процеси</li>
+                        <li data-i18n="services.service3Feature4">Звітність</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">04</div>
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M12 8h24v32H12z" stroke="currentColor" stroke-width="2" />
+                            <path d="M18 16h12M18 24h12M18 32h8" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="services.service4Title">HR-консалтинг</h3>
+                    <p data-i18n="services.service4Text">
+                        Аудит HR-процесів, розробка стратегії залучення талантів,
+                        оптимізація системи найму.
+                    </p>
+                    <ul class="service-features">
+                        <li data-i18n="services.service4Feature1">HR-аудит</li>
+                        <li data-i18n="services.service4Feature2">Employer branding</li>
+                        <li data-i18n="services.service4Feature3">Процеси найму</li>
+                        <li data-i18n="services.service4Feature4">Навчання команди</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries" id="industries">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="industries.badge">Галузі</span>
+                <h2 class="section-title" data-i18n="industries.title">З КИМ МИ ПРАЦЮЄМО</h2>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-terminal-box-fill"></i></div>
+                    <h3>IT & Software</h3>
+                    <p data-i18n="industries.it">Розробники, DevOps, PM, QA та інші IT-спеціалісти</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-bank-card-2-fill"></i></div>
+                    <h3>FinTech & Banking</h3>
+                    <p data-i18n="industries.fintech">Фінансові аналітики, трейдери, compliance</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-shopping-bag-3-fill"></i></div>
+                    <h3>E-Commerce & Retail</h3>
+                    <p data-i18n="industries.ecommerce">Менеджери, маркетологи, логісти</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-line-chart-fill"></i></div>
+                    <h3>Marketing & Sales</h3>
+                    <p data-i18n="industries.marketing">Digital-маркетологи, sales-менеджери</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-heart-pulse-fill"></i></div>
+                    <h3>Healthcare & Pharma</h3>
+                    <p data-i18n="industries.healthcare">Медичні представники, менеджери</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon"><i class="ri-truck-fill"></i></div>
+                    <h3>Logistics & Supply Chain</h3>
+                    <p data-i18n="industries.logistics">Логісти, менеджери з закупівель</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <h2 data-i18n="cta.title">ГОТОВІ ЗНАЙТИ ІДЕАЛЬНОГО РОБОТОДАВЦЯ?</h2>
+                <p data-i18n="cta.text">знаходимо ідеальну роботу за 2 хвилини</p>
+                <div class="cta-buttons">
+                    <a href="https://t.me/workpu_bot" class="btn btn-white btn-lg" target="_blank"
+                        rel="noopener noreferrer">
+                        <i class="ri-telegram-fill"></i> Telegram
+                    </a>
+                    <a href="https://www.instagram.com/work_pulsse?igsh=MTVqaHVuaHp2Y2ZzcA%3D%3D&utm_source=qr"
+                        class="btn btn-white btn-lg" target="_blank" rel="noopener noreferrer">
+                        <i class="ri-instagram-line"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="whyUs.badge">Переваги</span>
+                <h2 class="section-title" data-i18n="whyUs.title">ЧОМУ ОБИРАЮТЬ НАС</h2>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <div class="why-number">01</div>
+                    <h3 data-i18n="whyUs.item1Title">Глибока експертиза</h3>
+                    <p data-i18n="whyUs.item1Text">5+ років досвіду у рекрутингу. Знаємо ринок, тренди та специфіку
+                        кожної галузі.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-number">02</div>
+                    <h3 data-i18n="whyUs.item2Title">Власна база</h3>
+                    <p data-i18n="whyUs.item2Text">10,000+ перевірених кандидатів у нашій базі. Швидкий доступ до
+                        найкращих фахівців.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-number">03</div>
+                    <h3 data-i18n="whyUs.item3Title">Гарантія результату</h3>
+                    <p data-i18n="whyUs.item3Text">Безкоштовна заміна кандидата, якщо він не пройшов випробувальний
+                        термін.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-number">04</div>
+                    <h3 data-i18n="whyUs.item4Title">Прозорі умови</h3>
+                    <p data-i18n="whyUs.item4Text">Чіткі терміни, фіксована вартість, регулярна звітність на кожному
+                        етапі.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-number">05</div>
+                    <h3 data-i18n="whyUs.item5Title">Індивідуальний підхід</h3>
+                    <p data-i18n="whyUs.item5Text">Аналізуємо культуру компанії та підбираємо кандидатів, які ідеально
+                        впишуться.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-number">06</div>
+                    <h3 data-i18n="whyUs.item6Title">Технологічність</h3>
+                    <p data-i18n="whyUs.item6Text">Сучасні інструменти пошуку та оцінки кандидатів для максимальної
+                        ефективності.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="process.badge">Процес</span>
+                <h2 class="section-title" data-i18n="process.title">ЯК МИ ПРАЦЮЄМО</h2>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step1Title">Аналіз потреб</h3>
+                        <p data-i18n="process.step1Text">Детально вивчаємо вашу компанію, культуру та вимоги до
+                            кандидата</p>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step2Title">Пошук кандидатів</h3>
+                        <p data-i18n="process.step2Text">Активний пошук через нашу базу, соцмережі та професійні
+                            спільноти</p>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step3Title">Оцінка та відбір</h3>
+                        <p data-i18n="process.step3Text">Проводимо інтерв'ю, перевіряємо компетенції та рекомендації</p>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step4Title">Представлення</h3>
+                        <p data-i18n="process.step4Text">Надаємо детальні профілі найкращих кандидатів з нашими
+                            коментарями</p>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step5Title">Супровід</h3>
+                        <p data-i18n="process.step5Text">Допомагаємо з переговорами та онбордингом нового співробітника
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="img/logo.jpg" alt="WorkPulse Logo" class="logo-img">
+                        <span class="logo-text">WORKPULSE</span>
+                    </a>
+                    <p class="footer-tagline" data-i18n="footer.tagline">
+                        Знаходимо таланти для вашого бізнесу
+                    </p>
+                    <a href="tel:+380669251453" class="footer-phone">+380 66 925 14 53</a>
+                    <div class="footer-social">
+                        <a href="https://t.me/workpu_bot" target="_blank" rel="noopener noreferrer"
+                            aria-label="Telegram"><i class="ri-telegram-fill"></i></a>
+                        <a href="https://www.instagram.com/work_pulsse?igsh=MTVqaHVuaHp2Y2ZzcA%3D%3D&utm_source=qr"
+                            target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                                class="ri-instagram-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 data-i18n="footer.servicesTitle">Послуги</h4>
+                    <ul>
+                        <li><a href="#services" data-i18n="footer.service1">Пошук персоналу</a></li>
+                        <li><a href="#services" data-i18n="footer.service2">Executive Search</a></li>
+                        <li><a href="#services" data-i18n="footer.service3">Масовий підбір</a></li>
+                        <li><a href="#services" data-i18n="footer.service4">HR-консалтинг</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 data-i18n="footer.companyTitle">Компанія</h4>
+                    <ul>
+                        <li><a href="#about" data-i18n="footer.about">Про нас</a></li>
+                        <li><a href="#why-us" data-i18n="footer.whyUs">Чому ми</a></li>
+                        <li><a href="#industries" data-i18n="footer.industries">Галузі</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2026 WorkPulse. Всі права захищено.</p>
+                <div class="footer-legal">
+                    <a href="#" data-i18n="footer.privacy">Політика конфіденційності</a>
+                    <a href="#" data-i18n="footer.terms">Умови використання</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeContactModal">
+                <i class="ri-close-line"></i>
+            </button>
+            <div class="modal-header">
+                <h2 data-i18n="contact.title">ЗВ'ЯЖІТЬСЯ З НАМИ</h2>
+                <p data-i18n="contact.description">Готові обговорити ваші потреби у підборі персоналу?</p>
+            </div>
+            <form class="modal-form" id="modalContactForm">
+                <div class="form-group">
+                    <label for="modalName" data-i18n="contact.nameLabel">Ім'я *</label>
+                    <input type="text" id="modalName" name="name" required placeholder="Ваше ім'я">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email *</label>
+                    <input type="email" id="modalEmail" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="modalPhone" data-i18n="contact.phoneFormLabel">Телефон</label>
+                    <input type="tel" id="modalPhone" name="phone" placeholder="+380 99 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="modalMessage" data-i18n="contact.messageLabel">Повідомлення *</label>
+                    <textarea id="modalMessage" name="message" rows="3" required
+                        placeholder="Опишіть ваші потреби..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg full-width" data-i18n="contact.submitBtn">
+                    Надіслати заявку
+                </button>
+            </form>
+            <div class="modal-social">
+                <a href="https://t.me/workpu_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i
+                        class="ri-telegram-fill"></i></a>
+                <a href="https://www.instagram.com/work_pulsse?igsh=MTVqaHVuaHp2Y2ZzcA%3D%3D&utm_source=qr"
+                    target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                        class="ri-instagram-line"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Island -->
+    <nav class="mobile-nav-island" id="mobileNavIsland">
+        <a href="#" class="nav-island-item active" data-section="hero">
+            <i class="ri-home-5-fill"></i>
+        </a>
+        <a href="#about" class="nav-island-item" data-section="about">
+            <i class="ri-information-fill"></i>
+        </a>
+        <a href="#services" class="nav-island-item" data-section="services">
+            <i class="ri-briefcase-4-fill"></i>
+        </a>
+        <a href="#industries" class="nav-island-item" data-section="industries">
+            <i class="ri-building-4-fill"></i>
+        </a>
+        <button class="nav-island-item" id="mobileContactBtn" data-section="contact">
+            <i class="ri-mail-fill"></i>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
